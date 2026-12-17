@@ -3,7 +3,10 @@ import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import Loading from "./components/Loading";
-
+/*
+The components are static until we use fetch, cookies function, Mah.random in it. If we use these functions and still want to mark the component as static , we need to use "use cache" directive inside the component.
+Otherwise, the component will be treated as dynamic.
+*/
 export default async function Home() {
     return (
         <div className="grid min-h-screen p-8">
